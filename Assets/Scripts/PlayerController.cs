@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(CharacterController), typeof(Health))]
 public class PlayerController : MonoBehaviour
 {
     [Header("References")]
@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.2f;
 
     [Header("Attack")]
+    [SerializeField] private float attackDamage = 10f;
     [SerializeField] private float swingDuration = 0.2f;
     [SerializeField] private float attackRecovery = 0.15f;
     [SerializeField] private float swingArc = 120f;
@@ -52,15 +53,24 @@ public class PlayerController : MonoBehaviour
 
     private Coroutine attackRoutine;
     private GameObject currentSword;
+    
+    private Health health;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        health = GetComponent<Health>();
+        health.Died += OnDied;
 
         if (cam == null) cam = Camera.main;
 
         bodyMaterial = bodyRenderer.material;
         originalColor = bodyMaterial.color;
+    }
+
+    private void OnDestroy()
+    {
+        if (health != null) health.Died -= OnDied;
     }
 
     // Update is called once per frame
@@ -181,6 +191,7 @@ public class PlayerController : MonoBehaviour
         currentSword = Instantiate(swordPrefab, swordPivot);
         currentSword.transform.localPosition = Vector3.zero;
         currentSword.transform.localRotation = Quaternion.identity;
+        currentSword.GetComponent<SwordHitbox>().Init(health, attackDamage);
 
         float half = swingArc * 0.5f;
         float elapsed = 0f;
@@ -243,6 +254,7 @@ public class PlayerController : MonoBehaviour
     {
         IsDodging = true;
         IsInvulnerable = true;
+        health.Invulnerable = true;
         nextDodgeTime = Time.time + dodgeDuration + dodgeCooldown;
 
         dodgeDirection = transform.forward; //aim direction
@@ -259,5 +271,15 @@ public class PlayerController : MonoBehaviour
         bodyMaterial.color = originalColor;
         IsDodging = false;
         IsInvulnerable = false;
+        health.Invulnerable = false;
+    }
+
+    private void OnDied()
+    {
+        CancelAttack();
+        StopAllCoroutines();
+        IsDodging = false;
+        bodyMaterial.color = Color.gray;
+        enabled = false; //this stops update and thus input
     }
 }
