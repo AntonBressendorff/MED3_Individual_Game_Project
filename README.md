@@ -32,6 +32,12 @@ To play open the scene: Game\_Plains.unity and press play
 
 
 
+##### Original Plan:
+
+The original plan was to make a semi Zelda clone with multiple enemies and a small level with a clear end goal. The current game and what will be submitted, is very much a prototype. There is no clear goal or win-condition, only a loss-condition being when you run out of health, although enemies are rather easy to defeat.
+
+
+
 ### Scripts:
 
 * CameraFollow.cs - Locks the camera to a specific orientation \& angle while following player and adding smoothing.
