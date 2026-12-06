@@ -711,7 +711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fbce6eef93a17d4b9ad98baf90aebe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 50
+  maxHealth: 30
   team: 1
 --- !u!114 &199701946309881428
 MonoBehaviour:
@@ -727,16 +727,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemy1
   bodyRenderer: {fileID: 8460477752449553302}
   detectionRange: 10
-  detectionAngle: 90
+  detectionAngle: 110
   loseTargetRange: 16
   sightBlockers:
     serializedVersion: 2
     m_Bits: 0
-  chaseSpeed: 4
+  chaseSpeed: 6
   turnSpeed: 360
   gravity: -25
   attackRange: 1.8
-  attackCooldown: 1.2
+  attackCooldown: 1
   knockbackForce: 6
   knockbackDecay: 30
   hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
@@ -745,8 +745,8 @@ MonoBehaviour:
   despawnDelay: 0.6
   swordPivot: {fileID: 4191137690629606628}
   swordPrefab: {fileID: 5510126712017818775, guid: b1fa790a39df5fb48ac9341b3b2e1ae2, type: 3}
-  damage: 10
-  windupTime: 0.45
+  damage: 12
+  windupTime: 0.25
   swingDuration: 0.25
   swingArc: 120
   recoveryTime: 0.4
