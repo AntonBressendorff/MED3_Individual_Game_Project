@@ -103,13 +103,14 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void UpdateChase()
     {
-        if (!TargetAlive) { state = State.Idle; return; }
+        if (!TargetAlive) { state = State.Idle; return; } //dont keep attacking when target is dead
 
-        Vector3 toTarget = Flat(target.position - transform.position);
-        float distance = toTarget.magnitude;
+        Vector3 toTarget = Flat(target.position - transform.position);  //find direction vector from enemy to target (Flat removes vertical axis)
+        float distance = toTarget.magnitude;                            
 
-        if (distance > loseTargetRange) { state = State.Idle; return; }
+        if (distance > loseTargetRange) { state = State.Idle; return; } //check if target is out of range
 
+        //go to target
         RotateTowards(toTarget);
 
         if (distance > attackRange)
@@ -130,7 +131,7 @@ public abstract class EnemyBase : MonoBehaviour
     }
 
     /// <summary> Hook for subclasses (do something etc.).</summary>
-    protected virtual void OnAlerted() { }
+    protected virtual void OnAlerted() { } //could be used for enemies looking for player after escaping
 
     //detection
     protected bool CanSeeTarget()
@@ -181,6 +182,7 @@ public abstract class EnemyBase : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
+    //used to rotate enemy towards target direction vector with vertical axis removed
     protected void RotateTowards(Vector3 flatDirection, float speedMultiplier = 1f)
     {
         if (flatDirection.sqrMagnitude < 0.001f) return;
@@ -189,6 +191,7 @@ public abstract class EnemyBase : MonoBehaviour
             transform.rotation, goal, turnSpeed * speedMultiplier * Time.deltaTime);
     }
 
+    //removes / zeros out y/vertical axis
     protected static Vector3 Flat(Vector3 v)
     {
         v.y = 0f;
@@ -198,7 +201,7 @@ public abstract class EnemyBase : MonoBehaviour
     // hit / death
     private void OnDamaged(Vector3 sourcePosition)
     {
-        if (state == State.Dead) return;
+        if (state == State.Dead) return; //ignore if dead
 
         Alert(); //getting hit makes enmy aggro
 
@@ -208,12 +211,14 @@ public abstract class EnemyBase : MonoBehaviour
         StartCoroutine(HitFlash());
     }
 
+    //hit feedback
     private IEnumerator HitFlash()
     {
         bodyMaterial.color = hitFlashColor;
         yield return new WaitForSeconds(hitFlashTime);
         bodyMaterial.color = baseColor;
     }
+
 
     private void HandleDeath()
     {
@@ -226,7 +231,7 @@ public abstract class EnemyBase : MonoBehaviour
     }
 
     /// <summary> Hook for subclasses to clean up </summary>
-    protected virtual void OnDeath() { }
+    protected virtual void OnDeath() { } //could also be used for specific enemy loot drops
 
     protected void SetBaseColor(Color c)
     {
@@ -236,6 +241,8 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected void ResetBaseColor() => SetBaseColor(originalColor);
 
+    //helpfull gizmos in editor when creating enemy subclasses
+    //view detection cone and attack range
     protected virtual void OnDrawGizmosSelected()
     {
         Vector3 origin = transform.position;

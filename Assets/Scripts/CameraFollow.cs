@@ -8,10 +8,8 @@ public class CameraFollow : MonoBehaviour
     [Tooltip("Position relative to the target. Y = height, Z = distance behind.")]
     [SerializeField] private Vector3 offset = new Vector3(0f, 11.5f, -8f);
 
-    [Tooltip("Fixed camera angle. X = pitch (90 would be straight down).")]
     [SerializeField] private Vector3 fixedRotation = new Vector3(55f, 0f, 0f);
 
-    [Tooltip("0 = rigid follow. Small values give a soft follow")]
     [SerializeField] private float smoothTime = 0.08f;
 
     private Vector3 velocity;

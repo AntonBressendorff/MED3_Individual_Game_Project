@@ -16,7 +16,7 @@ public class Health : MonoBehaviour
     /// <summary>
     /// While true, all incoming damage is ignored (used by player dodge).
     /// </summary>
-    public bool Invulnerable { get; set;}
+    public bool Invulnerable { get; set;} //could also be used for enemy mechanics
 
     public event Action<float, float> Changed;
     public event Action<Vector3> Damaged;
@@ -39,7 +39,7 @@ public class Health : MonoBehaviour
         if (Current <= 0f)
         {
             IsDead = true;
-            Died?.Invoke();
+            Died?.Invoke(); //trigger Died event for subscribers
         }
         return true;
     }

@@ -199,8 +199,8 @@ public class PlayerController : MonoBehaviour
         while (elapsed < swingDuration)
         {
             elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / swingDuration);
-            float eased = 1f - (1f - t) * (1f - t);
+            float t = Mathf.Clamp01(elapsed / swingDuration); //t = % of animation completed
+            float eased = 1f - (1f - t) * (1f - t); //Ease Out Quadratic
 
             // swing from left to right
             float yaw = Mathf.Lerp(half, -half, eased);
