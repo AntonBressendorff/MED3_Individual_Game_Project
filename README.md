@@ -52,10 +52,10 @@ The original plan was to make a semi Zelda clone with multiple enemies and a sma
 
 
 
-### Models, Prefabs \& Textures:
+### Models, Prefabs, Music \& Textures:
 
 * Player and enemy models made using unity primitives (very simple)
 * Grass asset originally made by me for Unreal 5 (supposed to have render texture shader)
 * Textures and poster skybox are downloaded from https://freestylized.com
 * Grass Noise Texture is generated using ChatGPT
-
+* Music Used In Video is from Genshin Impact's OST by Hoyo-mix and is allowed free use in personal non-commercial capacity.
