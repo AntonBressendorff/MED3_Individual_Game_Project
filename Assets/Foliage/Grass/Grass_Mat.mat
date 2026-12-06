@@ -53,11 +53,11 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _CaptureCenter: {r: 0, g: 0, b: 0, a: 0}
-    - _CaptureSize: {r: 10, g: 10, b: 0, a: 0}
+    - _CaptureCenter: {r: -50, g: -50, b: 0, a: 0}
+    - _CaptureSize: {r: 100, g: 100, b: 0, a: 0}
     - _GrassColor: {r: 0.15311497, g: 0.43396226, b: 0.16464236, a: 1}
-    - _GrassColor1: {r: 0.15311497, g: 0.43396226, b: 0.16464236, a: 1}
-    - _GrassColor2: {r: 0.08341045, g: 0.62264144, b: 0.09668315, a: 1}
+    - _GrassColor1: {r: 0.015372027, g: 0.06415099, b: 0.017404487, a: 1}
+    - _GrassColor2: {r: 0.02868635, g: 0.2981131, b: 0.0364958, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7904998608061107874
